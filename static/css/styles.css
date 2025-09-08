@@ -1,0 +1,225 @@
+/* App-wide base styles */
+body {
+    min-height: 100vh;
+    background-color: #dbe7ff; /* Soft pastel blue fallback background */
+    background-image: linear-gradient(120deg, #8ec5fc 0%, #e0c3fc 100%);
+    background-repeat: no-repeat;
+    background-size: 200% 200%;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #222;
+    animation: bg-move 15s linear infinite alternate;
+}
+
+@keyframes bg-move {
+    0% { background-position: 0% 30%; }
+    100% { background-position: 100% 70%; }
+}
+
+header, footer {
+    text-align: center;
+    background: rgba(255,255,255,0.18);
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px 0 rgba(0,0,0,0.06);
+}
+
+/* Centered content layout */
+main {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glassmorphism card for forms and dashboard */
+.form-card {
+    background: rgba(255,255,255,0.35);
+    border-radius: 18px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    min-width: 320px;
+    max-width: 400px;
+    margin: 2rem auto;
+    animation: slide-down 1.1s cubic-bezier(.61,-0.29,.36,1.24);
+    position: relative;
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Headings with slight animation */
+h2, h1 {
+    text-align: center;
+    color: #682ae9;
+    letter-spacing: 2.5px;
+    margin-bottom: 1.2rem;
+    animation: fadeIn 1.2s cubic-bezier(.66,0,.08,1.43);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; letter-spacing: 10px;}
+    to { opacity: 1; letter-spacing: 2.5px;}
+}
+
+/* Form elements */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0.75rem 0.65rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 6px;
+    background: rgba(230, 230, 250, 0.48);
+    box-shadow: 0 2px 10px rgba(145, 146, 222, 0.09);
+    transition: box-shadow 0.3s, background 0.35s;
+    font-size: 1rem;
+    color: #482ba7;
+}
+
+input:focus, select:focus {
+    background: #f2e1ff;
+    box-shadow: 0 0 0 3px #9b59b6bb;
+    outline: none;
+}
+
+button[type='submit'], .btn {
+    width: 100%;
+    background: linear-gradient(90deg,#7f54e7 0,#682ae9 80%);
+    color: #fff;
+    font-weight: bold;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 7px;
+    margin-top: 0.7rem;
+    transition: transform 0.12s, box-shadow 0.18s, background 0.32s;
+    box-shadow: 0 4px 18px -9px #8e44ad70;
+    cursor: pointer;
+    letter-spacing: 1px;
+    animation: pop-in 0.4s both;
+}
+
+button[type='submit']:hover, .btn:hover {
+    background: linear-gradient(90deg, #682ae9 5%, #40b3ff 100%);
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 8px 32px -4px #6654e766;
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: scale(0.8);}
+    to   { opacity: 1; transform: scale(1.0);}
+}
+
+/* Animated link button */
+a.button-link, button.button-link {
+    display: inline-block;
+    background: none;
+    border: none;
+    color: #672ae9;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.21s;
+    padding: 0.15em 0.4em;
+    font-size: 1em;
+}
+
+a.button-link:hover, button.button-link:hover {
+    color: #2d8be7;
+    text-shadow: 0 1px 6px #c3b9f25c;
+}
+
+.form-card p, .form-card li {
+    color: #333;
+    font-size: 1em;
+}
+
+/* Error/success messages */
+.errorlist li, p.error, .form-card .errorlist li {
+    color: #eb3f3f;
+    font-weight: bold;
+    animation: blink .8s alternate infinite;
+}
+@keyframes blink{
+    from {opacity:1;} to {opacity:.5;}
+}
+.success {
+    color: #3bdb7b;
+    font-weight: bold;
+}
+/* Dashboard Table Styling */
+.dashboard-table {
+    width: 100%;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.27);
+    margin: 1.5rem 0;
+    box-shadow: 0 1px 17px rgba(108, 92, 231, 0.12);
+    border-collapse: separate;
+    overflow: hidden;
+    animation: fadeIn 1.05s;
+}
+
+.dashboard-table th, 
+.dashboard-table td {
+    padding: 0.95rem 1.3rem;
+    text-align: center;
+}
+
+.dashboard-table th {
+    background-image: linear-gradient(90deg, #8ec5fc20, #e0c3fc45);
+    color: #7733e9;
+    font-weight: bold;
+}
+.dashboard-table tr {
+    transition: background 0.22s;
+}
+.dashboard-table tr:hover {
+    background: #e9cfff60;
+}
+
+/* Alert styles */
+.alert {
+    margin: 1rem 0;
+    padding: 1rem;
+    border-left: 7px solid #eb3f3f;
+    border-radius: 6px;
+    background: #ffc9d0;
+    color: #7d1100;
+    font-size: 1.1em;
+    font-weight: bold;
+    box-shadow: 0 2px 10px #e74c3c22;
+    animation: shake 0.42s infinite alternate;
+}
+@keyframes shake {
+    from { transform: translateY(0);}
+    to   { transform: translateY(-2.5px);}
+}
+
+/* Responsive for all screens */
+@media (max-width: 570px) {
+    .form-card {
+        padding: 1.2rem 0.8rem;
+        min-width: unset;
+    }
+    .dashboard-table th, .dashboard-table td {
+        padding: 0.5rem;
+    }
+    main {
+        align-items: flex-start;
+    }
+}

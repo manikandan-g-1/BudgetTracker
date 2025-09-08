@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Dashboard</h2>
+
+    <div>
+      <p><strong>Total Income:</strong> {{ total_income }}</p>
+      <p><strong>Total Expense:</strong> {{ total_expense }}</p>
+      <p><strong>Balance:</strong> {{ balance }}</p>
+    </div>
+
+    <h3>Budgets</h3>
+    <ul style="list-style-type:none; padding-left: 0;">
+        {% for b in budget_data %}
+            <li style="margin-bottom: 0.7rem; font-weight: 600;">
+              <span>{{ b.category }}:</span> 
+              <span>Spent <strong>{{ b.spent }}</strong> of <strong>{{ b.limit }}</strong></span>
+            </li>
+        {% empty %}
+            <li>No budgets set yet.</li>
+        {% endfor %}
+    </ul>
+
+    {% if alerts %}
+    <h3 style="color:#eb3f3f;">Alerts</h3>
+    <ul style="color: #d93025; font-weight: bold; list-style: inside square;">
+        {% for alert in alerts %}
+            <li>{{ alert }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="{% url 'add_income' %}" class="btn">Add Income</a>
+        <a href="{% url 'add_expense' %}" class="btn">Add Expense</a>
+        <a href="{% url 'add_emi' %}" class="btn">Add EMI</a>
+        <a href="{% url 'set_budget' %}" class="btn">Set Budget</a>
+        <a href="{% url 'reports' %}" class="btn">Download Report</a>
+        <a href="{% url 'charts_page' %}" class="btn">Financial Charts</a>
+        <a href="{% url 'logout' %}" class="btn">Logout</a>
+       
+
+    </div>
+</div>
+{% endblock %}

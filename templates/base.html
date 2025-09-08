@@ -1,0 +1,27 @@
+{% load static %}
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Budget Tracker{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link to CSS file located at budget_tracker/static/css/styles.css -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Budget Tracker</h1>
+    </header>
+    
+    <main>
+        {% block content %}
+        <!-- Page-specific content -->
+        {% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; {% now "Y" %} Budget Tracker. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Charts{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-wrap: nowrap; justify-content: space-around; gap: 2rem; overflow-x: auto; padding: 1rem;">
+
+    <div style="flex: 0 0 auto; width: 350px; border: 1px solid #ccc; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; background: #fff;">
+        <h3 style="text-align: center;">Income by Category</h3>
+        <img src="{{ income_chart_uri }}" alt="Income Chart" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    </div>
+
+    <div style="flex: 0 0 auto; width: 350px; border: 1px solid #ccc; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; background: #fff;">
+        <h3 style="text-align: center;">Expense by Category</h3>
+        <img src="{{ expense_chart_uri }}" alt="Expense Chart" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    </div>
+
+    <div style="flex: 0 0 auto; width: 350px; border: 1px solid #ccc; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; background: #fff;">
+        <h3 style="text-align: center;">EMI Amounts</h3>
+        <img src="{{ emi_chart_uri }}" alt="EMI Chart" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+    </div>
+
+</div>
+{% endblock %}

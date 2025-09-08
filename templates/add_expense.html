@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Add Expense{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Add Expense</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add</button>
+    </form>
+
+    <p style="margin-top: 1rem;">
+        <a href="{% url 'dashboard' %}" class="button-link">Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}
